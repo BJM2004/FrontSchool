@@ -1,0 +1,10 @@
+export { default as EtudiantsPage } from "./EtudiantsPage";
+export { default as ProfesseursPage } from "./ProfesseursPage";
+export { default as ParentsPage } from "./ParentsPage";
+export { default as DepartementsPage } from "./DepartementsPage";
+export { default as AxesPage } from "./AxesPage";
+export { default as PromotionsPage } from "./PromotionsPage";
+export { default as SemestresPage } from "./SemestresPage";
+export { default as MatieresPage } from "./MatieresPage";
+export { default as DettesPage } from "./DettesPage";
+export { default as PaiementsPage } from "./PaiementsPage";
