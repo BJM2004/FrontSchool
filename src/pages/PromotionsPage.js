@@ -1,6 +1,7 @@
 import React from "react";
 import CrudPage from "../components/CrudPage";
 import { promotionService } from "../services/api";
+import { HiOutlineCalendar } from "react-icons/hi";
 
 function PromotionsPage() {
   const columns = [
@@ -24,7 +25,7 @@ function PromotionsPage() {
   return (
     <CrudPage
       title="Promotions"
-      icon="📅"
+      icon={HiOutlineCalendar}
       service={promotionService}
       columns={columns}
       formFields={formFields}

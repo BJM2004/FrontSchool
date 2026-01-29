@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import CrudPage from "../components/CrudPage";
 import { semestreService, departementService } from "../services/api";
+import { HiOutlineClock } from "react-icons/hi";
 
 function SemestresPage() {
   const [departements, setDepartements] = useState([]);
@@ -54,7 +55,7 @@ function SemestresPage() {
   return (
     <CrudPage
       title="Semestres"
-      icon="📆"
+      icon={HiOutlineClock}
       service={semestreService}
       columns={columns}
       formFields={formFields}

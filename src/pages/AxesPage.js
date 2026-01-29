@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import CrudPage from "../components/CrudPage";
 import { axeService, departementService } from "../services/api";
+import { HiOutlineChartBar } from "react-icons/hi";
 
 function AxesPage() {
   const [departements, setDepartements] = useState([]);
@@ -46,7 +47,7 @@ function AxesPage() {
   return (
     <CrudPage
       title="Axes"
-      icon="📐"
+      icon={HiOutlineChartBar}
       service={axeService}
       columns={columns}
       formFields={formFields}

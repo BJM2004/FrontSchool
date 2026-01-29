@@ -1,6 +1,7 @@
 import React from "react";
 import CrudPage from "../components/CrudPage";
 import { professeurService } from "../services/api";
+import { HiOutlineUserGroup } from "react-icons/hi";
 
 function ProfesseursPage() {
   const columns = [
@@ -35,7 +36,7 @@ function ProfesseursPage() {
   return (
     <CrudPage
       title="Professeurs"
-      icon="👨‍🏫"
+      icon={HiOutlineUserGroup}
       service={professeurService}
       columns={columns}
       formFields={formFields}

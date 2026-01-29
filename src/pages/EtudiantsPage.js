@@ -6,6 +6,7 @@ import {
   axeService,
   promotionService,
 } from "../services/api";
+import { HiOutlineAcademicCap } from "react-icons/hi";
 
 function EtudiantsPage() {
   const [departements, setDepartements] = useState([]);
@@ -98,7 +99,7 @@ function EtudiantsPage() {
   return (
     <CrudPage
       title="Étudiants"
-      icon="🎓"
+      icon={HiOutlineAcademicCap}
       service={etudiantService}
       columns={columns}
       formFields={formFields}

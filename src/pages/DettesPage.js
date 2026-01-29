@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import CrudPage from "../components/CrudPage";
 import { detteService, etudiantService } from "../services/api";
+import { HiOutlineCurrencyDollar } from "react-icons/hi";
 
 function DettesPage() {
   const [etudiants, setEtudiants] = useState([]);
@@ -23,16 +24,20 @@ function DettesPage() {
     {
       key: "montant",
       label: "Montant",
-      render: (val) => `${val?.toLocaleString("fr-FR")} FCFA`,
+      render: (val) => (
+        <span className="font-semibold text-[#1e3a5f]">
+          {val?.toLocaleString("fr-FR")} FCFA
+        </span>
+      ),
     },
     {
       key: "statut",
       label: "Statut",
       render: (val) => {
-        const colors = {
-          PAYEE: "#4CAF50",
-          NON_PAYEE: "#f44336",
-          PARTIELLE: "#FF9800",
+        const styles = {
+          PAYEE: "bg-green-100 text-green-700 border-green-200",
+          NON_PAYEE: "bg-red-100 text-red-700 border-red-200",
+          PARTIELLE: "bg-amber-100 text-amber-700 border-amber-200",
         };
         const labels = {
           PAYEE: "Payée",
@@ -41,14 +46,7 @@ function DettesPage() {
         };
         return (
           <span
-            style={{
-              padding: "4px 12px",
-              borderRadius: "20px",
-              backgroundColor: colors[val] || "#999",
-              color: "white",
-              fontSize: "0.85rem",
-              fontWeight: "600",
-            }}
+            className={`px-3 py-1 rounded-full text-xs font-semibold border ${styles[val] || "bg-gray-100 text-gray-700 border-gray-200"}`}
           >
             {labels[val] || val}
           </span>
@@ -104,7 +102,7 @@ function DettesPage() {
   return (
     <CrudPage
       title="Dettes"
-      icon="💰"
+      icon={HiOutlineCurrencyDollar}
       service={detteService}
       columns={columns}
       formFields={formFields}

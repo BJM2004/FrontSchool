@@ -5,6 +5,7 @@ import {
   semestreService,
   professeurService,
 } from "../services/api";
+import { HiOutlineBookOpen } from "react-icons/hi";
 
 function MatieresPage() {
   const [semestres, setSemestres] = useState([]);
@@ -87,7 +88,7 @@ function MatieresPage() {
   return (
     <CrudPage
       title="Matières"
-      icon="📚"
+      icon={HiOutlineBookOpen}
       service={matiereService}
       columns={columns}
       formFields={formFields}

@@ -1,6 +1,7 @@
 import React from "react";
 import CrudPage from "../components/CrudPage";
 import { departementService } from "../services/api";
+import { HiOutlineOfficeBuilding } from "react-icons/hi";
 
 function DepartementsPage() {
   const columns = [
@@ -19,7 +20,7 @@ function DepartementsPage() {
   return (
     <CrudPage
       title="Départements"
-      icon="🏢"
+      icon={HiOutlineOfficeBuilding}
       service={departementService}
       columns={columns}
       formFields={formFields}

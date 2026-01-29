@@ -1,6 +1,7 @@
 import React from "react";
 import CrudPage from "../components/CrudPage";
 import { parentService } from "../services/api";
+import { HiOutlineUsers } from "react-icons/hi";
 
 function ParentsPage() {
   const columns = [
@@ -38,7 +39,7 @@ function ParentsPage() {
   return (
     <CrudPage
       title="Parents"
-      icon="👨‍👩‍👧"
+      icon={HiOutlineUsers}
       service={parentService}
       columns={columns}
       formFields={formFields}

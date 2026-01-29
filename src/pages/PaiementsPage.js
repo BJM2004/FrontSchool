@@ -1,6 +1,7 @@
 import React from "react";
 import CrudPage from "../components/CrudPage";
 import { paiementService } from "../services/api";
+import { HiOutlineCreditCard } from "react-icons/hi";
 
 function PaiementsPage() {
   const columns = [
@@ -9,16 +10,20 @@ function PaiementsPage() {
     {
       key: "montant",
       label: "Montant",
-      render: (val) => `${val?.toLocaleString("fr-FR")} FCFA`,
+      render: (val) => (
+        <span className="font-semibold text-[#1e3a5f]">
+          {val?.toLocaleString("fr-FR")} FCFA
+        </span>
+      ),
     },
     {
       key: "statut",
       label: "Statut",
       render: (val) => {
-        const colors = {
-          VALIDE: "#4CAF50",
-          EN_ATTENTE: "#FF9800",
-          REFUSE: "#f44336",
+        const styles = {
+          VALIDE: "bg-green-100 text-green-700 border-green-200",
+          EN_ATTENTE: "bg-amber-100 text-amber-700 border-amber-200",
+          REFUSE: "bg-red-100 text-red-700 border-red-200",
         };
         const labels = {
           VALIDE: "Validé",
@@ -27,14 +32,7 @@ function PaiementsPage() {
         };
         return (
           <span
-            style={{
-              padding: "4px 12px",
-              borderRadius: "20px",
-              backgroundColor: colors[val] || "#999",
-              color: "white",
-              fontSize: "0.85rem",
-              fontWeight: "600",
-            }}
+            className={`px-3 py-1 rounded-full text-xs font-semibold border ${styles[val] || "bg-gray-100 text-gray-700 border-gray-200"}`}
           >
             {labels[val] || val}
           </span>
@@ -78,7 +76,7 @@ function PaiementsPage() {
   return (
     <CrudPage
       title="Paiements"
-      icon="💳"
+      icon={HiOutlineCreditCard}
       service={paiementService}
       columns={columns}
       formFields={formFields}

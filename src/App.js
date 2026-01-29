@@ -13,10 +13,10 @@ import {
   DettesPage,
   PaiementsPage,
 } from "./pages";
-import "./App.css";
 
 function App() {
   const [activeMenu, setActiveMenu] = useState("dashboard");
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const renderContent = () => {
     switch (activeMenu) {
@@ -48,9 +48,18 @@ function App() {
   };
 
   return (
-    <div className="app">
-      <Sidebar activeMenu={activeMenu} onMenuClick={setActiveMenu} />
-      <main className="main-content">{renderContent()}</main>
+    <div className="flex min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+      <Sidebar
+        activeMenu={activeMenu}
+        onMenuClick={setActiveMenu}
+        isOpen={sidebarOpen}
+        onToggle={() => setSidebarOpen(!sidebarOpen)}
+      />
+      <main
+        className={`flex-1 transition-all duration-300 ${sidebarOpen ? "ml-72" : "ml-20"}`}
+      >
+        {renderContent()}
+      </main>
     </div>
   );
 }
